@@ -148,7 +148,7 @@ function renderStats(){
     var b1=g(SEC+':buy_one'),b2=g(SEC+':buy_two');
     h=r('دخلوا الصفحة',g(SEC+':view'))+r('ضغطوا زر الدفع',b1+b2,'دفعة وحدة: '+b1+'<br>دفعتين: '+b2);
   }else if(SEC==='free'||SEC==='free-en'){
-    h=r('دخلوا التدريب',g(SEC+':view'))+r('سجّلوا',g('leads:'+SEC));
+    h=r('دخلوا التدريب',g(SEC+':view'),'من صفحة الهبوط: '+g(SEC+':view:landing')+'<br>من الرابط مباشرة: '+g(SEC+':view:direct'))+r('سجّلوا',g('leads:'+SEC));
   }else{
     var n=Object.keys(ST[PER]||{}).filter(function(k){return k.indexOf('buy:')===0}).reduce(function(a,k){return a+ST[PER][k]},0);
     h=r('اشتروا',n,'تظهر تلقائياً بعد ربط Whop');
