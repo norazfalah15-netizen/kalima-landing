@@ -8,41 +8,46 @@
 <style>
 :root{--paper:#FAF6EC;--card:#FFFDF7;--ink:#23332F;--soft:#7A6A55;--moss:#2F4A38;--gold:#C79A3C;--line:#EAE0CC}
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,-apple-system,'Noto Kufi Arabic',sans-serif;background:var(--paper);color:var(--ink);padding:16px;line-height:1.7;padding-bottom:40px}
-.box{max-width:600px;margin:0 auto}
-h1{font-size:21px;margin:6px 0 14px}
+body{font-family:system-ui,-apple-system,'Noto Kufi Arabic',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;padding-bottom:50px}
+.box{max-width:560px;margin:0 auto;padding:0 14px}
 input,button{font:inherit;border-radius:12px}
 input{width:100%;padding:12px 14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none}
 input:focus{border-color:var(--gold)}
 .ltr{direction:ltr;text-align:left}
 .btn{border:0;background:var(--moss);color:#fff;font-weight:700;padding:12px 14px;cursor:pointer;width:100%}
-.btn.alt{background:#fff;color:var(--moss);border:1.5px solid var(--moss)}
 .err{color:#B3392B;min-height:22px;font-size:14px;margin:6px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
-.st b{display:block;font-size:24px;line-height:1.2}
-.st span{font-size:12.5px;color:var(--soft)}
-.bar{display:flex;gap:8px;margin:10px 0}
-.bar .btn{width:auto;flex:1;font-size:14px;padding:10px 8px}
+#login{padding-top:40px}
+#login h1{font-size:22px;margin-bottom:14px}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.main{display:flex;gap:8px}
+.main button{flex:1;border:0;background:#EFE7D3;color:var(--ink);padding:11px 6px;font-weight:800;font-size:16px;cursor:pointer;border-radius:12px}
+.main button.on{background:var(--moss);color:#fff}
+.main i{font-style:normal;background:var(--gold);color:#fff;border-radius:99px;padding:0 8px;font-size:13px;margin-right:6px}
+.pane{padding-top:14px}
+.seg{display:flex;background:#EFE7D3;border-radius:12px;padding:3px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;padding:8px 4px;font-weight:700;font-size:14px;cursor:pointer;border-radius:10px;color:var(--soft)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.card h2{font-size:16px;margin-bottom:4px;color:var(--moss)}
+.r{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.r:last-child{border-bottom:0}
+.r b{font-size:22px;direction:ltr;min-width:40px;text-align:left}
+.r small{display:block;color:var(--soft);font-size:12.5px}
+.big{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.big b{display:block;font-size:26px;line-height:1.2}
+.big span{font-size:12.5px;color:var(--soft)}
+.tools{display:flex;gap:8px;margin:10px 0 12px}
+.tools button{flex:1;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:9px 4px;font-size:13px;font-weight:700;cursor:pointer}
 .row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
-.row .em{direction:ltr;text-align:left;font-weight:700;font-size:15px;word-break:break-all}
-.row .ph{direction:ltr;text-align:left;font-size:15px;margin-top:2px}
-.row .ct{font-size:13px;color:#8A7F66;margin-top:2px}
-.row .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12.5px;color:var(--soft)}
-.new{background:var(--gold);color:#fff;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700}
-.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.acts a,.acts button{flex:1;min-width:76px;text-align:center;text-decoration:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 6px;font-size:13.5px;font-weight:600;cursor:pointer;border-radius:10px}
+.row .em{direction:ltr;text-align:left;font-weight:700;font-size:15.5px;word-break:break-all}
+.row .ph{direction:ltr;text-align:left;font-size:15px;color:var(--ink)}
+.row .meta{margin-top:4px;font-size:13px;color:var(--soft)}
+.new{background:var(--gold);color:#fff;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700;margin-right:6px}
+.acts{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:6px;margin-top:10px}
+.acts a,.acts button{text-align:center;text-decoration:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 2px;font-size:13px;font-weight:700;cursor:pointer;border-radius:10px}
 .acts a.wa{background:#25D366;border-color:#25D366;color:#fff}
 .empty{text-align:center;color:var(--soft);padding:24px}
-.tabs{display:flex;gap:6px;margin:6px 0 10px}
-.tabs button{flex:1;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 4px;font-weight:700;font-size:14px;cursor:pointer}
-.tabs button.on{background:var(--moss);color:#fff;border-color:var(--moss)}
-.fn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin-bottom:14px}
-.fn .r{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-.fn .r:last-child{border-bottom:0}
-.fn .r b{font-size:19px;direction:ltr}
-.fn .r small{display:block;color:var(--soft);font-size:12px}
-.fn .g{font-size:12.5px;color:var(--soft);padding-top:10px;font-weight:700}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -56,22 +61,28 @@ input:focus{border-color:var(--gold)}
     <button class="btn" id="go">دخول</button>
   </div>
   <div id="list" hidden>
-    <h1>الأرقام</h1>
-    <div class="tabs" id="tabs"><button data-p="today" class="on">اليوم</button><button data-p="d7">٧ أيام</button><button data-p="all">الكل</button></div>
-    <div class="fn" id="fn"></div>
-    <h1>المسجلين</h1>
-    <div class="stats">
-      <div class="st"><b id="sAll">0</b><span>الكل</span></div>
-      <div class="st"><b id="sToday">0</b><span>اليوم</span></div>
-      <div class="st"><b id="sWeek">0</b><span>آخر ٧ أيام</span></div>
+    <div class="top"><div class="main">
+      <button id="m1" class="on">الأرقام</button>
+      <button id="m2">المسجلين<i id="nAll">0</i></button>
+    </div></div>
+    <div id="p1" class="pane">
+      <div class="seg" id="tabs"><button data-p="today" class="on">اليوم</button><button data-p="d7">7 أيام</button><button data-p="all">الكل</button></div>
+      <div id="fn"></div>
     </div>
-    <input id="q" placeholder="ابحثي بالإيميل أو الرقم">
-    <div class="bar">
-      <button class="btn alt" id="cpE">نسخ كل الإيميلات</button>
-      <button class="btn alt" id="cpP">نسخ كل الأرقام</button>
-      <button class="btn" id="csv">تنزيل ملف</button>
+    <div id="p2" class="pane" hidden>
+      <div class="big">
+        <div><b id="sToday">0</b><span>اليوم</span></div>
+        <div><b id="sWeek">0</b><span>7 أيام</span></div>
+        <div><b id="sAll">0</b><span>الكل</span></div>
+      </div>
+      <input id="q" placeholder="ابحثي بالإيميل أو الرقم">
+      <div class="tools">
+        <button id="cpE">نسخ كل الإيميلات</button>
+        <button id="cpP">نسخ كل الأرقام</button>
+        <button id="csv">تنزيل ملف</button>
+      </div>
+      <div id="rows"></div>
     </div>
-    <div id="rows"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -100,11 +111,11 @@ function render(){
     if(q && x.email.toLowerCase().indexOf(q)<0 && x.phone.indexOf(q)<0) return;
     n++;
     var isNew=(Date.now()-new Date(x.created_at))<86400000;
-    h+='<div class="row"><div class="em">'+esc(x.email)+'</div><div class="ph">'+esc(x.phone)+'</div><div class="ct">'+country(x.phone)+'</div>'+
-       '<div class="meta"><span>'+ago(x.created_at)+'</span>'+(isNew?'<span class="new">جديد</span>':'')+'</div>'+
+    h+='<div class="row"><div class="em">'+esc(x.email)+'</div><div class="ph">'+esc(x.phone)+'</div>'+
+       '<div class="meta">'+country(x.phone)+' · '+ago(x.created_at)+(isNew?'<span class="new">جديد</span>':'')+'</div>'+
        '<div class="acts"><a class="wa" target="_blank" rel="noopener" href="'+wa(x.phone)+'">واتساب</a>'+
        '<a href="mailto:'+esc(x.email)+'">إيميل</a>'+
-       '<button data-c="'+esc(x.email)+'">نسخ الإيميل</button><button data-c="'+esc(x.phone)+'">نسخ الرقم</button></div></div>';
+       '<button data-c="'+esc(x.email)+'">نسخ إيميل</button><button data-c="'+esc(x.phone)+'">نسخ رقم</button></div></div>';
   });
   $('rows').innerHTML=h||'<div class="empty">'+(data.length?'ما فيه نتائج':'ما أحد سجّل للحين')+'</div>';
 }
@@ -112,19 +123,17 @@ var ST={},PER='today';
 function g(k){return (ST[PER]&&ST[PER][k])||0}
 function renderStats(){
   function r(t,n,sub){return '<div class="r"><span>'+t+(sub?'<small>'+sub+'</small>':'')+'</span><b>'+n+'</b></div>'}
-  var h='<div class="g">عربي</div>'+
-   r('زوار صفحة الهبوط',g('landing:view'))+
-   r('زوار التدريب المجاني',g('free:view'))+
-   r('سجّلوا في التدريب المجاني',g('leads:free'),'بالإيميل والرقم')+
-   r('ضغطوا زر الدفع',g('landing:buy_one')+g('landing:buy_two'),'دفعة وحدة: '+g('landing:buy_one')+' — دفعتين: '+g('landing:buy_two'))+
-   '<div class="g">إنجليزي</div>'+
-   r('زوار صفحة الهبوط',g('landing-en:view'))+
-   r('زوار التدريب المجاني',g('free-en:view'))+
-   r('سجّلوا في التدريب المجاني',g('leads:free-en'))+
-   r('ضغطوا زر الدفع',g('landing-en:buy_one')+g('landing-en:buy_two'),'دفعة وحدة: '+g('landing-en:buy_one')+' — دفعتين: '+g('landing-en:buy_two'))+
-   '<div class="g">المشتريات</div>'+
-   r('اشتروا',Object.keys(ST[PER]||{}).filter(function(k){return k.indexOf('buy:')===0}).reduce(function(a,k){return a+ST[PER][k]},0),'تظهر تلقائياً بعد ربط Whop');
-  $('fn').innerHTML=h;
+  function lang(title,pg,ld){
+    var b1=g(pg+':buy_one'),b2=g(pg+':buy_two');
+    return '<div class="card"><h2>'+title+'</h2>'+
+      r('دخلوا صفحة الهبوط',g(pg+':view'))+
+      r('دخلوا التدريب المجاني',g(pg.replace('landing','free')+':view'))+
+      r('سجّلوا في التدريب',g(ld))+
+      r('ضغطوا زر الدفع',b1+b2,'دفعة وحدة: '+b1+'<br>دفعتين: '+b2)+'</div>';
+  }
+  var buys=Object.keys(ST[PER]||{}).filter(function(k){return k.indexOf('buy:')===0}).reduce(function(a,k){return a+ST[PER][k]},0);
+  $('fn').innerHTML=lang('النسخة العربية','landing','leads:free')+lang('النسخة الإنجليزية','landing-en','leads:free-en')+
+    '<div class="card"><h2>المشتريات</h2>'+r('اشتروا',buys,'تظهر تلقائياً بعد ربط Whop')+'</div>';
 }
 function loadStats(pw){
   fetch('https://llzehodvkaddizklaywy.supabase.co/rest/v1/rpc/get_stats',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({pw:pw})})
@@ -135,7 +144,7 @@ function show(d,pw){
   loadStats(pw); try{localStorage.setItem('kalima-me','1')}catch(e){}
   data=d; $('login').hidden=true; $('list').hidden=false;
   var now=Date.now(), day=new Date(); day.setHours(0,0,0,0);
-  $('sAll').textContent=d.length;
+  $('sAll').textContent=d.length; $('nAll').textContent=d.length;
   $('sToday').textContent=d.filter(function(x){return new Date(x.created_at)>=day}).length;
   $('sWeek').textContent=d.filter(function(x){return now-new Date(x.created_at)<7*86400000}).length;
   render();
@@ -149,6 +158,8 @@ function enter(pw){
 $('go').onclick=function(){enter($('pw').value)};
 $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')enter(this.value)});
 $('q').addEventListener('input',render);
+function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('m1').classList.toggle('on',n===1);$('m2').classList.toggle('on',n===2);window.scrollTo(0,0)}
+$('m1').onclick=function(){tab(1)};$('m2').onclick=function(){tab(2)};
 $('rows').addEventListener('click',function(e){var c=e.target.getAttribute&&e.target.getAttribute('data-c'); if(c) copy(c)});
 $('cpE').onclick=function(){copy(data.map(function(x){return x.email}).join('\n'))};
 $('cpP').onclick=function(){copy(data.map(function(x){return x.phone}).join('\n'))};
