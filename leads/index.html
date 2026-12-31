@@ -27,6 +27,7 @@ input:focus{border-color:var(--gold)}
 .row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .row .em{direction:ltr;text-align:left;font-weight:700;font-size:15px;word-break:break-all}
 .row .ph{direction:ltr;text-align:left;font-size:15px;margin-top:2px}
+.row .ct{font-size:13px;color:#8A7F66;margin-top:2px}
 .row .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12.5px;color:var(--soft)}
 .new{background:var(--gold);color:#fff;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:700}
 .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
@@ -72,6 +73,8 @@ function copy(t){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('تم النسخ')},fb)}else fb();
   function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('تم النسخ')}catch(e){}a.remove()}
 }
+var CC={"965": "الكويت", "966": "السعودية", "971": "الإمارات", "974": "قطر", "973": "البحرين", "968": "عُمان", "962": "الأردن", "961": "لبنان", "963": "سوريا", "964": "العراق", "967": "اليمن", "970": "فلسطين", "972": "فلسطين", "20": "مصر", "212": "المغرب", "213": "الجزائر", "216": "تونس", "218": "ليبيا", "249": "السودان", "90": "تركيا", "44": "بريطانيا", "1": "أمريكا / كندا", "49": "ألمانيا", "33": "فرنسا", "91": "الهند", "92": "باكستان", "98": "إيران"};
+function country(p){var d=p.replace(/\D/g,'');for(var l=3;l>=1;l--){var k=d.slice(0,l);if(CC[k])return CC[k]}return 'غير معروف'}
 function wa(p){var d=p.replace(/\D/g,''); if(d.length===8) d='965'+d; return 'https://wa.me/'+d}
 function ago(t){
   var m=Math.floor((Date.now()-new Date(t))/60000);
@@ -85,7 +88,7 @@ function render(){
     if(q && x.email.toLowerCase().indexOf(q)<0 && x.phone.indexOf(q)<0) return;
     n++;
     var isNew=(Date.now()-new Date(x.created_at))<86400000;
-    h+='<div class="row"><div class="em">'+esc(x.email)+'</div><div class="ph">'+esc(x.phone)+'</div>'+
+    h+='<div class="row"><div class="em">'+esc(x.email)+'</div><div class="ph">'+esc(x.phone)+'</div><div class="ct">'+country(x.phone)+'</div>'+
        '<div class="meta"><span>'+ago(x.created_at)+'</span>'+(isNew?'<span class="new">جديد</span>':'')+'</div>'+
        '<div class="acts"><a class="wa" target="_blank" rel="noopener" href="'+wa(x.phone)+'">واتساب</a>'+
        '<a href="mailto:'+esc(x.email)+'">إيميل</a>'+
