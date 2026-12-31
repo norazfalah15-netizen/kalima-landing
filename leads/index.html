@@ -34,6 +34,15 @@ input:focus{border-color:var(--gold)}
 .acts a,.acts button{flex:1;min-width:76px;text-align:center;text-decoration:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 6px;font-size:13.5px;font-weight:600;cursor:pointer;border-radius:10px}
 .acts a.wa{background:#25D366;border-color:#25D366;color:#fff}
 .empty{text-align:center;color:var(--soft);padding:24px}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}
+.tabs button{flex:1;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 4px;font-weight:700;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--moss);color:#fff;border-color:var(--moss)}
+.fn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin-bottom:14px}
+.fn .r{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fn .r:last-child{border-bottom:0}
+.fn .r b{font-size:19px;direction:ltr}
+.fn .r small{display:block;color:var(--soft);font-size:12px}
+.fn .g{font-size:12.5px;color:var(--soft);padding-top:10px;font-weight:700}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -47,6 +56,9 @@ input:focus{border-color:var(--gold)}
     <button class="btn" id="go">دخول</button>
   </div>
   <div id="list" hidden>
+    <h1>الأرقام</h1>
+    <div class="tabs" id="tabs"><button data-p="today" class="on">اليوم</button><button data-p="d7">٧ أيام</button><button data-p="all">الكل</button></div>
+    <div class="fn" id="fn"></div>
     <h1>المسجلين</h1>
     <div class="stats">
       <div class="st"><b id="sAll">0</b><span>الكل</span></div>
@@ -96,7 +108,31 @@ function render(){
   });
   $('rows').innerHTML=h||'<div class="empty">'+(data.length?'ما فيه نتائج':'ما أحد سجّل للحين')+'</div>';
 }
+var ST={},PER='today';
+function g(k){return (ST[PER]&&ST[PER][k])||0}
+function renderStats(){
+  function r(t,n,sub){return '<div class="r"><span>'+t+(sub?'<small>'+sub+'</small>':'')+'</span><b>'+n+'</b></div>'}
+  var h='<div class="g">عربي</div>'+
+   r('زوار صفحة الهبوط',g('landing:view'))+
+   r('زوار التدريب المجاني',g('free:view'))+
+   r('سجّلوا في التدريب المجاني',g('leads:free'),'بالإيميل والرقم')+
+   r('ضغطوا زر الدفع',g('landing:buy_one')+g('landing:buy_two'),'دفعة وحدة: '+g('landing:buy_one')+' — دفعتين: '+g('landing:buy_two'))+
+   '<div class="g">إنجليزي</div>'+
+   r('زوار صفحة الهبوط',g('landing-en:view'))+
+   r('زوار التدريب المجاني',g('free-en:view'))+
+   r('سجّلوا في التدريب المجاني',g('leads:free-en'))+
+   r('ضغطوا زر الدفع',g('landing-en:buy_one')+g('landing-en:buy_two'),'دفعة وحدة: '+g('landing-en:buy_one')+' — دفعتين: '+g('landing-en:buy_two'))+
+   '<div class="g">المشتريات</div>'+
+   r('اشتروا',Object.keys(ST[PER]||{}).filter(function(k){return k.indexOf('buy:')===0}).reduce(function(a,k){return a+ST[PER][k]},0),'تظهر تلقائياً بعد ربط Whop');
+  $('fn').innerHTML=h;
+}
+function loadStats(pw){
+  fetch('https://llzehodvkaddizklaywy.supabase.co/rest/v1/rpc/get_stats',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({pw:pw})})
+   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){ST=d;renderStats()}).catch(function(){});
+}
+$('tabs').addEventListener('click',function(e){var p=e.target.getAttribute&&e.target.getAttribute('data-p'); if(!p)return; PER=p; [].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-p')===p)}); renderStats()});
 function show(d,pw){
+  loadStats(pw); try{localStorage.setItem('kalima-me','1')}catch(e){}
   data=d; $('login').hidden=true; $('list').hidden=false;
   var now=Date.now(), day=new Date(); day.setHours(0,0,0,0);
   $('sAll').textContent=d.length;

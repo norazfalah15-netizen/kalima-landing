@@ -4045,5 +4045,21 @@ try{
 })();
 
 </script>
+<script>
+/* إحصائيات مجهولة: زيارة + ضغط زر الدفع (بدون أي بيانات شخصية). افتحي الرابط مع ?me=1 مرة وحدة لاستثناء زياراتك */
+(function(){try{
+  var P='landing',U='https://llzehodvkaddizklaywy.supabase.co/rest/v1/page_events',K='sb_publishable_8mtwca4dj1U99oE40ufSeg_b57gyO4D';
+  if(location.search.indexOf('me=1')>-1) localStorage.setItem('kalima-me','1');
+  if(localStorage.getItem('kalima-me')) return;
+  var v=localStorage.getItem('kalima-v'); if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('kalima-v',v)}
+  var ref=''; try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+  function s(e){fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({visitor:v,page:P,event:e,device:innerWidth<700?'mobile':'desktop',ref:ref.slice(0,60)})}).catch(function(){})}
+  s('view');
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href*="whop.com/checkout"]'); if(!a) return;
+    var h=a.getAttribute('href')||''; s(/plan_wNbCXJTu7OZkp|plan_iptEiJJjOgcqw/.test(h)?'buy_one':'buy_two');
+  },true);
+}catch(e){}})();
+</script>
 </body>
 </html>
